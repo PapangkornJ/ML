@@ -1,0 +1,10 @@
+# Python & Environment
+venv/
+__pycache__/
+*.pyc
+
+# ML Artifacts / Data
+*.csv
+*.pkl
+*.joblib
+.pytest_cache/
