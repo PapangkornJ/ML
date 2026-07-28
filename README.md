@@ -12,30 +12,6 @@ Architecture Overview!
 4. **CI/CD Automation:** ตั้งระบบตรวจสอบคุณภาพโค้ดอัตโนมัติ (Automated Testing & Docker Build) บน `GitHub Actions`
 
 ---
-Project Structure!
-
-
-
-mlops-phase1-project/
-├── .github/
-│   └── workflows/
-│       └── mlops-pipeline.yml   # GitHub Actions CI/CD Configuration
-├── src/                         # Source Code หลักของโปรเจกต์
-│   ├── __init__.py
-│   ├── data_processing.py       # Data Loading & Splitting Module
-│   └── model.py                 # ML Model Class (OOP) & Predict API
-├── tests/                       # Unit Testing Directory
-│   ├── __init__.py
-│   └── test_data.py             # Test Cases ด้วย Pytest
-├── app.py                       # FastAPI Application Server
-├── train.py                     # Script สำหรับสั่ง Train โมเดล + Log ข้อมูลเข้า MLflow
-├── Dockerfile                   # Docker Container Blueprint
-├── main.py                      # Local Pipeline Execution
-├── model.joblib                 # Trained Model Artifact
-├── requirements.txt             # Project Dependencies
-└── README.md
-
----
 Tech Stack & Tools!
 
 
@@ -58,10 +34,13 @@ cd ML
 python -m venv venv
 # On Mac/Linux:
 source venv/bin/activate
-# On Windows: .\venv\Scripts\Activate.ps1
+# On Windows: 
+.\venv\Scripts\Activate.ps1
 # Install Dependencies
 pip install -r requirements.txt
+
 pytest
+
 python train.py
 # Launch MLflow UI Dashboard
 mlflow ui
