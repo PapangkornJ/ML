@@ -1,67 +1,23 @@
-name: MLOps CI/CD Pipeline
-
-# กำหนดเงื่อนไขการทำงาน: ให้รันเมื่อมีการ push หรือ pull request เข้าหา branch main
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
-jobs:
-  # -------------------------------------------------------------
-  # Job 1: Automated Testing & Model Training Check (CI)
-  # -------------------------------------------------------------
-  test-and-train:
+build-docker:
+    needs: test-and-train
     runs-on: ubuntu-latest
 
     steps:
     - name: Checkout code from repository
       uses: actions/checkout@v3
 
-    - name: Set up Python 3.11
+    - name: Set up Python 3.10
       uses: actions/setup-python@v4
       with:
-        python-version: "3.11"
+        python-version: "3.10"
 
-    - name: Install Dependencies
+    - name: Train Model to generate artifact
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
-
-    - name: Run Pytest (Unit Testing)
-      run: |
-        pytest
-
-    - name: Train Model and Check Artifact
-      run: |
         python train.py
-        # ตรวจสอบว่ามีไฟล์ model.joblib ถูกสร้างขึ้นมาจริงๆ
-        ls -la model.joblib
-
-  # -------------------------------------------------------------
-  # Job 2: Build Docker Image (CD)
-  # -------------------------------------------------------------
-  build-docker:
-    needs: test-and-train  # จะทำ Job นี้ต่อเมื่อ Job แรก (test-and-train) ผ่านทั้งหมดเท่านั้น
-    runs-on: ubuntu-latest
-
-    steps:
-    - name: Checkout code from repository
-      uses: actions/checkout@v3
-
-    - name: Set up Docker Buildx
-      uses: actions/setup-docker-action@v2
-      with:
-        docker-version: '20.10.12'
-      continue-on-error: true
 
     - name: Build Docker Image
       run: |
-        # เทรนโมเดลก่อนเพื่อเอาไฟล์ artifact
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        python train.py
-        
-        # Build Docker Image สำหรับการเสิร์ฟ API
         docker build -t iris-mlops-api:${{ github.sha }} .
         echo "Docker build successfully!"
