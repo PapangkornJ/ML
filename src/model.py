@@ -1,6 +1,8 @@
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 import pandas as pd
+import joblib
+from typing import List
 
 
 class IrisModel:
@@ -18,7 +20,23 @@ class IrisModel:
     def evaluate(self, X_test: pd.DataFrame, y_test: pd.Series) -> float:
         """วัดผล accuracy ของโมเดล"""
         if not self.is_trained:
-            raise ValueError("โมเดลยังไม่ได้ทำการเทรน! กรุณาเรียก method train() ก่อน")
-
+            raise ValueError("โมเดลยังไม่ได้ทำการเทรน!")
         predictions = self.model.predict(X_test)
         return float(accuracy_score(y_test, predictions))
+
+    def predict(self, features: List[List[float]]) -> List[int]:
+        """ทำนายผลจากฟีเจอร์ที่ส่งเข้ามา"""
+        if not self.is_trained:
+            raise ValueError("โมเดลยังไม่ได้ทำการเทรนหรือโหลด!")
+        return self.model.predict(features).tolist()
+
+    def save(self, filepath: str = "model.joblib") -> None:
+        """บันทึกโมเดลลงไฟล์"""
+        joblib.dump(self.model, filepath)
+        print(f"บันทึกโมเดลไว้ที่ {filepath} สำเร็จ!")
+
+    def load(self, filepath: str = "model.joblib") -> None:
+        """โหลดโมเดลจากไฟล์"""
+        self.model = joblib.load(filepath)
+        self.is_trained = True
+        print(f"โหลดโมเดลจาก {filepath} สำเร็จ!")
