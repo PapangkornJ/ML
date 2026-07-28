@@ -40,7 +40,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 pytest
-
+# Run training script
 python train.py
 # Launch MLflow UI Dashboard
 mlflow ui
