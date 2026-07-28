@@ -3,7 +3,7 @@ from src.model import IrisModel
 
 
 def main():
-    print("🚀 Starting ML Pipeline...")
+    print("Starting ML Pipeline...")
 
     # 1. Load Data
     X_train, X_test, y_train, y_test = load_and_split_data()
@@ -16,7 +16,7 @@ def main():
 
     # 3. Evaluate Model
     accuracy = ml_model.evaluate(X_test, y_test)
-    print(f"🎯 Model Accuracy: {accuracy * 100:.2f}%")
+    print(f"Model Accuracy: {accuracy * 100:.2f}%")
 
 
 if __name__ == "__main__":

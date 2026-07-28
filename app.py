@@ -16,7 +16,7 @@ MODEL_PATH = "model.joblib"
 if os.path.exists(MODEL_PATH):
     ml_model.load(MODEL_PATH)
 else:
-    print("⚠️ Warning: ไม่พบไฟล์โมเดล กรุณารัน train.py ก่อน")
+    print("Warning: ไม่พบไฟล์โมเดล กรุณารัน train.py ก่อน")
 
 
 # กำหนด Schema ของ Request Data ด้วย Pydantic (ดักจับประเภทข้อมูลผิดพลาด)

@@ -8,3 +8,7 @@ __pycache__/
 *.pkl
 *.joblib
 .pytest_cache/
+
+# MLflow local runs
+mlruns/
+*.db
